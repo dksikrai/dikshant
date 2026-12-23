@@ -1,6 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { useSeo } from '@/lib/seo.js';
+import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { FadeIn } from '@/lib/motion.jsx';
 import { LostPathArt } from '@/components/Illustrations.jsx';
@@ -8,7 +9,6 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 
 const NotFoundPage = () => {
-  useSeo('/404');
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -33,7 +33,7 @@ const NotFoundPage = () => {
             </p>
 
             <Link
-              to="/"
+              href="/"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-foreground text-background text-base font-medium hover:bg-foreground/90 active:scale-[0.98] transition-colors"
             >
               <Home className="w-5 h-5" />

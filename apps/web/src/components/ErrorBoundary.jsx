@@ -38,7 +38,7 @@ class ErrorBoundary extends React.Component {
             Reload Page
           </button>
           
-          {import.meta.env.DEV && (
+          {process.env.NODE_ENV !== 'production' && (
             <div className="mt-8 p-4 bg-muted/50 rounded-lg text-left overflow-auto max-w-full text-xs text-muted-foreground">
               <p className="font-medium mb-2 text-destructive">{this.state.error && this.state.error.toString()}</p>
               <pre className="whitespace-pre-wrap">{this.state.errorInfo && this.state.errorInfo.componentStack}</pre>

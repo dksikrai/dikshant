@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 
@@ -26,7 +26,7 @@ export const Breadcrumbs = ({ items }) => (
       {items.map((it, i) => (
         <li key={it.label} className="flex items-center gap-1.5">
           {it.to ? (
-            <Link to={it.to} className="hover:text-foreground transition-colors">
+            <Link href={it.to} className="hover:text-foreground transition-colors">
               {it.label}
             </Link>
           ) : (

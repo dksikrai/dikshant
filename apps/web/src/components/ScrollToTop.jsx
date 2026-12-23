@@ -1,14 +1,17 @@
-import { useLocation } from 'react-router-dom';
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { useLayoutEffect } from 'react';
 
 /**
- * Scroll to top on route change, or to the `#section` in the URL.
- * Home sections are lazy-loaded, so a hash target may not exist yet: retry briefly.
+ * On route change: scroll to top, or to the `#section` in the URL.
+ * Home sections can mount after the route change, so a hash target may need a few retries.
  */
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const pathname = usePathname();
 
   useLayoutEffect(() => {
+    const hash = window.location.hash;
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return undefined;
@@ -16,7 +19,7 @@ const ScrollToTop = () => {
     let tries = 0;
     let timer;
     const seek = () => {
-      const el = document.querySelector(hash);
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       } else if (tries++ < 30) {
@@ -25,7 +28,7 @@ const ScrollToTop = () => {
     };
     seek();
     return () => clearTimeout(timer);
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return null;
 };

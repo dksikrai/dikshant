@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { User, Layers, FolderKanban, Mail, Briefcase, FileText } from 'lucide-react';
 
 /** `to` = real route (crawlable <a href>), `href` = section on the home page. */
@@ -20,17 +23,17 @@ export const scrollToHash = (href) => document.querySelector(href)?.scrollIntoVi
  *  - on the home page, section links smooth-scroll.
  */
 export const NavEntry = ({ link, onNavigate, children, ...rest }) => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   if (link.to) {
     return (
-      <Link to={link.to} onClick={onNavigate} {...rest}>
+      <Link href={link.to} onClick={onNavigate} {...rest}>
         {children}
       </Link>
     );
   }
   if (pathname !== '/') {
     return (
-      <Link to={`/${link.href}`} onClick={onNavigate} {...rest}>
+      <Link href={`/${link.href}`} onClick={onNavigate} {...rest}>
         {children}
       </Link>
     );
@@ -50,7 +53,7 @@ export const NavEntry = ({ link, onNavigate, children, ...rest }) => {
 };
 
 export const useIsActive = (link, activeHash) => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   if (link.to) return pathname === link.to || pathname.startsWith(`${link.to}/`);
   return pathname === '/' && activeHash === link.href;
 };

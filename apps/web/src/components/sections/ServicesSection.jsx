@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader.jsx';
 import { FadeIn, StaggerGrid } from '@/lib/motion.jsx';
@@ -15,7 +15,7 @@ export const ServiceCard = ({ service }) => (
     </div>
     <div className="flex flex-col gap-2">
       <h3 className="text-foreground font-medium leading-snug" style={{ fontSize: '1.05rem', letterSpacing: '-0.01em' }}>
-        <Link to={`/services/${service.id}`} className="hover:text-primary transition-colors">
+        <Link href={`/services/${service.id}`} className="hover:text-primary transition-colors">
           {service.title}
         </Link>
       </h3>
@@ -33,7 +33,7 @@ export const ServiceCard = ({ service }) => (
     </ul>
     <div className="mt-auto flex items-center justify-between gap-3 pt-1">
       <Link
-        to={`/services/${service.id}`}
+        href={`/services/${service.id}`}
         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
         aria-label={`View service: ${service.title}`}
       >
@@ -78,7 +78,7 @@ const ServicesSection = () => (
           <ArrowRight strokeWidth={2.5} />
         </Button>
         <Button asChild variant="glass" size="lg" className="h-12 rounded-lg px-7 font-medium">
-          <Link to="/services">View all services</Link>
+          <Link href="/services">View all services</Link>
         </Button>
       </FadeIn>
     </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Menu, X, Download, ArrowRight, ChevronRight, Mail, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
 import { navLinks, NavEntry, useIsActive } from '@/lib/nav.jsx';
 import { startInquiry } from '@/lib/contactIntent.js';
@@ -150,7 +150,7 @@ const Header = () => {
         >
           {/* Logo */}
           <Link
-            to="/"
+            href="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2.5 group min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-xl"
             aria-label="Dikshant Goyal, home"

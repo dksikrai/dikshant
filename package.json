@@ -17,5 +17,9 @@
   "allowScripts": {
     "esbuild": false,
     "fsevents": false
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

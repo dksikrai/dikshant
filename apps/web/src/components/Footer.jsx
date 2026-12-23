@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Github, Linkedin, Twitter, Instagram, Mail, ArrowUp, ArrowRight, Download, MapPin, MessageCircle } from 'lucide-react';
 import { m as motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -46,7 +46,7 @@ const Footer = () => {
             {/* Brand */}
             <div className="flex flex-col gap-4">
               <Link
-                to="/"
+                href="/"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 className="group flex min-h-11 w-fit items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 aria-label="Dikshant Goyal, home"
@@ -68,7 +68,7 @@ const Footer = () => {
 
               <div className="flex gap-2.5">
                 <Button asChild className="h-12 flex-1 rounded-lg px-5 font-medium sm:h-11 sm:flex-none sm:px-6">
-                  <Link to="/#contact">
+                  <Link href="/#contact">
                     <span className="sm:hidden">Book a call</span>
                     <span className="hidden sm:inline">Book a consultation</span>
                     <ArrowRight strokeWidth={2.5} />
@@ -120,7 +120,7 @@ const Footer = () => {
               <ul className="m-0 grid list-none grid-cols-2 gap-x-4 p-0 md:grid-cols-1">
                 {services.map((s) => (
                   <li key={s.id}>
-                    <Link to={`/services/${s.id}`} className={linkClass}>
+                    <Link href={`/services/${s.id}`} className={linkClass}>
                       {s.shortTitle}
                     </Link>
                   </li>

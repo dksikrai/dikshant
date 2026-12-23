@@ -1,17 +1,17 @@
+'use client';
+
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ServiceArt } from '@/components/Illustrations.jsx';
 import PageShell, { Breadcrumbs } from '@/components/PageShell.jsx';
 import ServiceIcon from '@/components/ServiceIcon.jsx';
-import NotFoundPage from '@/pages/NotFoundPage.jsx';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { getService, services, processSteps } from '@/config/offer.js';
 import { startInquiry } from '@/lib/contactIntent.js';
-import { useSeo } from '@/lib/seo.js';
 
-const ContactSection = React.lazy(() => import('@/components/sections/ContactSection.jsx'));
+import ContactSection from '@/components/sections/ContactSection.jsx';
 
 const H2 = ({ children }) => (
   <h2 className="text-foreground font-medium mb-5" style={{ fontSize: 'clamp(1.35rem, 3vw, 1.75rem)', letterSpacing: '-0.02em' }}>
@@ -93,7 +93,7 @@ const ServiceDetail = ({ service }) => {
                 <ArrowRight strokeWidth={2.5} />
               </Button>
               <Button asChild variant="glass" className="h-11 rounded-lg">
-                <Link to="/services">All services</Link>
+                <Link href="/services">All services</Link>
               </Button>
             </div>
 
@@ -127,7 +127,7 @@ const ServiceDetail = ({ service }) => {
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 m-0 p-0 list-none">
             {related.map((r) => (
               <li key={r.id}>
-                <Link to={`/services/${r.id}`} className="glass-card card-hover rounded-2xl p-5 flex flex-col gap-2 h-full">
+                <Link href={`/services/${r.id}`} className="glass-card card-hover rounded-2xl p-5 flex flex-col gap-2 h-full">
                   <span className="text-foreground font-medium">{r.title}</span>
                   <span className="text-muted-foreground text-sm">{r.summary}</span>
                 </Link>
@@ -136,18 +136,12 @@ const ServiceDetail = ({ service }) => {
           </ul>
         </section>
       </article>
-      <React.Suspense fallback={null}>
-        <ContactSection />
-      </React.Suspense>
+      <ContactSection />
     </PageShell>
   );
 };
 
-const ServiceDetailPage = () => {
-  const { slug } = useParams();
-  const service = getService(slug);
-  useSeo(service ? `/services/${slug}` : '/404');
-  return service ? <ServiceDetail service={service} /> : <NotFoundPage />;
-};
+/** Server page passes the already-resolved service (unknown slugs 404 before this renders). */
+const ServiceDetailPage = ({ service }) => <ServiceDetail service={service} />;
 
 export default ServiceDetailPage;
