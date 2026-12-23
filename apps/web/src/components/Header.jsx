@@ -142,6 +142,8 @@ const Header = () => {
       transition={{ duration: 0.45, ease: ease.out }}
       className="fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top)+0.625rem)] sm:pt-[calc(env(safe-area-inset-top)+0.875rem)] pointer-events-none"
     >
+      {/* Scroll-edge fade: soft blur + gradient where content slides under the floating bar, never a hard line */}
+      <div aria-hidden="true" className={`scroll-edge${isScrolled ? ' is-visible' : ''}`} />
       <div className="site-container">
         {/* Floating liquid-glass capsule */}
         <div
