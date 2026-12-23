@@ -9,8 +9,8 @@ import { User, Layers, FolderKanban, Mail, Briefcase, FileText } from 'lucide-re
 export const navLinks = [
   { name: 'Services', to: '/services', icon: Briefcase },
   { name: 'About', href: '#about', icon: User },
-  { name: 'Process', href: '#process', icon: Layers },
   { name: 'Projects', href: '#projects', icon: FolderKanban },
+  { name: 'Process', href: '#process', icon: Layers },
   { name: 'Resume', to: '/resume', icon: FileText },
   { name: 'Contact', href: '#contact', icon: Mail },
 ];
