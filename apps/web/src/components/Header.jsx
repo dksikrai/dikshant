@@ -84,7 +84,7 @@ const DesktopNavItem = ({ link, active }) => {
         <motion.span
           layoutId="nav-active-pill"
           className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 39 }}
         />
       )}
       <span className="relative z-10">{link.name}</span>

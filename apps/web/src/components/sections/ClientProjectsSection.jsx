@@ -328,7 +328,7 @@ const ClientProjectsSection = () => {
                   <motion.span
                     layoutId="project-filter-thumb"
                     className="absolute inset-0 rounded-full bg-white/[0.14] border border-white/20 shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 41 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center">

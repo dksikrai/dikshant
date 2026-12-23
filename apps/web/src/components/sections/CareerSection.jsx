@@ -195,7 +195,7 @@ const CareerSection = () => {
                     viewport={{ once: true }}
                     transition={ios
                       ? { duration: 0.3, delay: 0.1 }
-                      : { type: 'spring', stiffness: 400, damping: 20, delay: idx * 0.1 }
+                      : { type: 'spring', stiffness: 400, damping: 40, delay: idx * 0.1 }
                     }
                   >
                     <Icon className="w-4 h-4 shrink-0" />

@@ -68,7 +68,7 @@ const WhatsAppFloat = () => {
         className="pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_-6px_rgba(0,0,0,0.5)] flex items-center justify-center text-white relative select-none"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 20, delay: 1.8 }}
+        transition={{ type: 'spring', stiffness: 280, damping: 34, delay: 1.8 }}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.92 }}
         onClick={handleDismiss}

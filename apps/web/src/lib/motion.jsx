@@ -28,8 +28,8 @@ export const isTouchDevice = () => {
 export const ease = {
   /** Smooth, slightly snappy — general purpose */
   out:       [0.22, 1, 0.36, 1],
-  /** Fast out, very slight bounce — headings, hero */
-  spring:    [0.34, 1.26, 0.64, 1],
+  /** Fast out, settles without overshoot (critically damped feel) — headings, hero, reveals */
+  spring:    [0.22, 1, 0.36, 1],
   /** Gentle, premium — cards, large blocks */
   soft:      [0.25, 0.46, 0.45, 0.94],
   /** Cinematic — full-screen transitions */
@@ -354,8 +354,8 @@ export const useCardTilt = (intensity = 8) => {
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [intensity, -intensity]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-intensity, intensity]), { stiffness: 300, damping: 30 });
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [intensity, -intensity]), { stiffness: 300, damping: 35 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-intensity, intensity]), { stiffness: 300, damping: 35 });
 
   if (isTouchDevice()) {
     return { ref, motionProps: {}, isTouch: true };

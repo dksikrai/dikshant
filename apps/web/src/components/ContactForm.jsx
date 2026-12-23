@@ -203,14 +203,14 @@ const ContactForm = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 32 }}
         className="flex flex-col items-center justify-center gap-4 py-10 text-center"
         role="status"
       >
         <motion.span
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 16 }}
+          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 35 }}
           className="flex h-16 w-16 items-center justify-center rounded-full glass-pill"
         >
           <CheckCircle2 className="h-8 w-8 text-emerald-400" />
@@ -290,7 +290,7 @@ const ContactForm = () => {
                     <motion.span
                       layoutId="inquiry-thumb"
                       className="absolute inset-0 rounded-full border border-white/20 bg-white/[0.14] shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 41 }}
                     />
                   )}
                   <span className="relative z-10">{t.label}</span>
