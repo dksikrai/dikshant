@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { Globe, ArrowUpRight, Terminal, ExternalLink } from 'lucide-react';
@@ -129,12 +130,13 @@ const FeaturedProjectCard = ({ project, index }) => {
         {/* Screenshot */}
         <div className="relative h-56 lg:h-auto bg-background/50 overflow-hidden">
           {project.screenshot ? (
-            <img
+            <Image
               src={project.screenshot}
               alt={`${project.name} screenshot`}
+              width={1200}
+              height={900}
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="w-full h-full object-cover object-top"
-              loading="lazy"
-              decoding="async"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-secondary">

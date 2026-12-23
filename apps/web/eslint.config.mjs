@@ -3,8 +3,13 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import importPlugin from 'eslint-plugin-import';
 import globals from 'globals';
 import nextPlugin from '@next/eslint-plugin-next';
+import { FlatCompat } from '@eslint/eslintrc';
+
+const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
+const nextConfig = compat.extends('next/core-web-vitals');
 
 export default [
+	...nextConfig,
 	{ ignores: ['node_modules/**', 'dist/**', 'build/**', 'next.config.mjs', '.next/**'] },
 	{
 		files: ['**/*.js', '**/*.jsx'],

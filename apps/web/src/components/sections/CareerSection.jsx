@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useState } from 'react';
 import { m as motion } from 'framer-motion';
 import { Briefcase, Award, CheckCircle2, Calendar, MapPin, TrendingUp, ChevronDown } from 'lucide-react';
@@ -131,7 +132,7 @@ const WorkStack = () => (
           <span className="h-1 w-1 rounded-full bg-white/25" />
           <span className="h-1 w-1 rounded-full bg-white/25" />
         </div>
-        <img src={shot.src} alt={`${shot.name} screenshot`} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
+        <Image src={shot.src} alt={`${shot.name} screenshot`} width={1200} height={900} sizes="(min-width: 1024px) 22rem, 100vw" className="aspect-[4/3] w-full h-auto object-cover object-top" />
       </a>
     ))}
   </div>
