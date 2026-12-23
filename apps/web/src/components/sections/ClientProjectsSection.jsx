@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { Globe, ArrowUpRight, Terminal, ExternalLink } from 'lucide-react';
@@ -48,7 +49,6 @@ const featuredProjects = [
     challenge: 'German market needed a GDPR-compliant, high-performance biolink SaaS with QR code generation and analytics.',
     architecture: 'PHP + Nginx + Tailwind CSS + custom QR engine + Plesk deployment automation',
     tech: ['PHP', 'Nginx', 'Plesk', 'Tailwind CSS'],
-    metric: '1000+ Active Users',
     impact: 'GDPR Compliant',
     screenshot: '/screenshots/profiletag.webp',
     featured: true,
@@ -59,7 +59,7 @@ const allProjects = [
   { name: 'Mehta College', type: 'Enterprise', tech: ['WordPress', 'PHP', 'MySQL'], url: 'https://www.mehtacollege.com/', screenshot: '/screenshots/mehta_college.webp' },
   { name: 'Kritasya Jewels', type: 'E-commerce', tech: ['WordPress', 'WooCommerce', 'PHP'], url: 'https://kritasyajewels.com/', screenshot: '/screenshots/kritasyajewels.webp' },
   { name: 'Mehandipur Balaji Seva', type: 'Services', tech: ['WordPress', 'PHP', 'WhatsApp API'], url: 'https://mehandipurbalajiseva.com/', screenshot: '/screenshots/mehandipurbalajiseva.webp' },
-  { name: 'Bright Hygiene Group', type: 'Enterprise', tech: ['WordPress', 'PHP', 'Nginx'], url: 'http://brighthygienegroup.in/', screenshot: '/screenshots/brighthygienegroup.webp' },
+  { name: 'Bright Hygiene Group', type: 'Enterprise', tech: ['WordPress', 'PHP', 'Nginx'], url: 'https://brighthygienegroup.in/', screenshot: '/screenshots/brighthygienegroup.webp' },
   { name: 'Aussie Translations', type: 'Services', tech: ['WordPress', 'PHP', 'Nginx'], url: 'https://aussietranslations.com.au/', screenshot: '/screenshots/aussietranslations.webp' },
   { name: 'Flow Rental', type: 'Services', tech: ['WordPress', 'PHP', 'Custom JS'], url: 'https://www.flowrental.dk/', screenshot: '/screenshots/flowrental.webp' },
   { name: 'Zircodata', type: 'Enterprise', tech: ['WordPress', 'WooCommerce', 'SQL Server'], url: 'https://www.zircodata.com/', screenshot: '/screenshots/zircodata.webp' },
@@ -74,7 +74,7 @@ const allProjects = [
   { name: 'Jacksons Retreat NZ', type: 'Services', tech: ['WordPress', 'WooCommerce', 'Booking APIs'], url: 'https://www.jacksonsretreat.co.nz/', screenshot: '/screenshots/jacksonsretreat.webp' },
   { name: 'XFC Gym 247', type: 'Services', tech: ['WordPress', 'Elementor', 'PHP'], url: 'https://xfcgym247.com.au/', screenshot: '/screenshots/xfcgym247.webp' },
   { name: 'White Knight Cyber', type: 'Enterprise', tech: ['WordPress', 'Nginx', 'Nginx WAF'], url: 'https://whiteknightcyber.com/', screenshot: '/screenshots/whiteknightcyber.webp' },
-  { name: 'ITechPanel', type: 'Services', tech: ['WordPress', 'React', 'Node.js'], url: 'http://itechpanel.com/', screenshot: '/screenshots/itechpanel.webp' },
+  { name: 'ITechPanel', type: 'Services', tech: ['WordPress', 'React', 'Node.js'], url: 'https://itechpanel.com/', screenshot: '/screenshots/itechpanel.webp' },
 ];
 
 const TechIcon = ({ name, className }) => {
@@ -130,12 +130,13 @@ const FeaturedProjectCard = ({ project, index }) => {
         {/* Screenshot */}
         <div className="relative h-56 lg:h-auto bg-background/50 overflow-hidden">
           {project.screenshot ? (
-            <img
+            <Image
               src={project.screenshot}
               alt={`${project.name} screenshot`}
+              width={1200}
+              height={900}
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="w-full h-full object-cover object-top"
-              loading="lazy"
-              decoding="async"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-secondary">
@@ -329,7 +330,7 @@ const ClientProjectsSection = () => {
                   <motion.span
                     layoutId="project-filter-thumb"
                     className="absolute inset-0 rounded-full bg-white/[0.14] border border-white/20 shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 41 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center">

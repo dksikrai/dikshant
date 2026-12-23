@@ -28,3 +28,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# next.js
+/apps/web/.next
+/apps/web/out

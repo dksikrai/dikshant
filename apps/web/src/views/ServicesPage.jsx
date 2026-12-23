@@ -1,5 +1,10 @@
+'use client';
+
+import EngagementSection from '@/components/sections/EngagementSection.jsx';
+import FAQSection from '@/components/sections/FAQSection.jsx';
+import ContactSection from '@/components/sections/ContactSection.jsx';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PageShell, { Breadcrumbs } from '@/components/PageShell.jsx';
 import { ServiceCard } from '@/components/sections/ServicesSection.jsx';
@@ -7,14 +12,9 @@ import { Button } from '@/components/ui/button';
 import { services } from '@/config/offer.js';
 import { startInquiry } from '@/lib/contactIntent.js';
 import { ServicesArt } from '@/components/Illustrations.jsx';
-import { useSeo } from '@/lib/seo.js';
 
-const EngagementSection = React.lazy(() => import('@/components/sections/EngagementSection.jsx'));
-const FAQSection = React.lazy(() => import('@/components/sections/FAQSection.jsx'));
-const ContactSection = React.lazy(() => import('@/components/sections/ContactSection.jsx'));
 
 const ServicesPage = () => {
-  useSeo('/services');
   return (
     <PageShell>
       <div className="site-container pb-12">
@@ -35,7 +35,7 @@ const ServicesPage = () => {
                 <ArrowRight strokeWidth={2.5} />
               </Button>
               <Button asChild variant="glass" size="lg" className="h-12 rounded-lg px-7 font-medium">
-                <Link to="/resume">View my resume</Link>
+                <Link href="/resume">View my resume</Link>
               </Button>
             </div>
 
@@ -50,11 +50,9 @@ const ServicesPage = () => {
           ))}
         </div>
       </div>
-      <React.Suspense fallback={null}>
-        <EngagementSection />
+      <EngagementSection />
         <FAQSection />
         <ContactSection />
-      </React.Suspense>
     </PageShell>
   );
 };

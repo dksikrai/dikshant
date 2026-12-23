@@ -1,5 +1,8 @@
+'use client';
+
+import ContactSection from '@/components/sections/ContactSection.jsx';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Download, ArrowRight, MapPin, Mail, Github, Linkedin } from 'lucide-react';
 import { ResumeArt } from '@/components/Illustrations.jsx';
 import PageShell, { Breadcrumbs } from '@/components/PageShell.jsx';
@@ -7,9 +10,7 @@ import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/config/site.js';
 import { experience, skillGroups, resumeSummary } from '@/config/resume.js';
 import { startInquiry } from '@/lib/contactIntent.js';
-import { useSeo } from '@/lib/seo.js';
 
-const ContactSection = React.lazy(() => import('@/components/sections/ContactSection.jsx'));
 
 const H2 = ({ children }) => (
   <h2 className="text-foreground font-medium mb-6" style={{ fontSize: 'clamp(1.35rem, 3vw, 1.75rem)', letterSpacing: '-0.02em' }}>
@@ -18,7 +19,6 @@ const H2 = ({ children }) => (
 );
 
 const ResumePage = () => {
-  useSeo('/resume');
   return (
     <PageShell>
       <article className="site-container pb-16">
@@ -100,14 +100,12 @@ const ResumePage = () => {
             <p className="text-muted-foreground m-0 text-sm">Flagship builds and 19+ delivered projects on the home page.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="glass" className="h-11 rounded-lg px-5"><Link to="/#projects">View projects</Link></Button>
-            <Button asChild variant="glass" className="h-11 rounded-lg px-5"><Link to="/services">Services</Link></Button>
+            <Button asChild variant="glass" className="h-11 rounded-lg px-5"><Link href="/#projects">View projects</Link></Button>
+            <Button asChild variant="glass" className="h-11 rounded-lg px-5"><Link href="/services">Services</Link></Button>
           </div>
         </section>
       </article>
-      <React.Suspense fallback={null}>
-        <ContactSection />
-      </React.Suspense>
+      <ContactSection />
     </PageShell>
   );
 };

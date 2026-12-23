@@ -25,18 +25,6 @@ const STATS = [
     label: 'Years of production experience',
     description: 'Live systems serving real users',
   },
-  {
-    value: 99.9,
-    suffix: '%',
-    label: 'Uptime SLA',
-    description: 'Maintained across all critical services',
-  },
-  {
-    value: 50,
-    suffix: 'K+',
-    label: 'Users served',
-    description: 'Across platforms and client products',
-  },
 ];
 
 // ─── Individual stat card ─────────────────────────────────────────────────────
@@ -157,7 +145,7 @@ export default function StatsSection() {
       >
         <div className="site-container">
           <motion.div
-            className="stats-grid grid grid-cols-2 md:grid-cols-4"
+            className="stats-grid grid grid-cols-2"
             variants={containerVariants}
             initial="hidden"
             whileInView={(!ios && !prefersReducedMotion) ? 'visible' : undefined}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Menu, X, Download, ArrowRight, ChevronRight, Mail, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
 import { navLinks, NavEntry, useIsActive } from '@/lib/nav.jsx';
 import { startInquiry } from '@/lib/contactIntent.js';
@@ -84,7 +84,7 @@ const DesktopNavItem = ({ link, active }) => {
         <motion.span
           layoutId="nav-active-pill"
           className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 39 }}
         />
       )}
       <span className="relative z-10">{link.name}</span>
@@ -142,6 +142,8 @@ const Header = () => {
       transition={{ duration: 0.45, ease: ease.out }}
       className="fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top)+0.625rem)] sm:pt-[calc(env(safe-area-inset-top)+0.875rem)] pointer-events-none"
     >
+      {/* Scroll-edge fade: soft blur + gradient where content slides under the floating bar, never a hard line */}
+      <div aria-hidden="true" className={`scroll-edge${isScrolled ? ' is-visible' : ''}`} />
       <div className="site-container">
         {/* Floating liquid-glass capsule */}
         <div
@@ -150,7 +152,7 @@ const Header = () => {
         >
           {/* Logo */}
           <Link
-            to="/"
+            href="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2.5 group min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-xl"
             aria-label="Dikshant Goyal, home"
