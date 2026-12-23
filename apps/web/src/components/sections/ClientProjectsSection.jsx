@@ -48,7 +48,6 @@ const featuredProjects = [
     challenge: 'German market needed a GDPR-compliant, high-performance biolink SaaS with QR code generation and analytics.',
     architecture: 'PHP + Nginx + Tailwind CSS + custom QR engine + Plesk deployment automation',
     tech: ['PHP', 'Nginx', 'Plesk', 'Tailwind CSS'],
-    metric: '1000+ Active Users',
     impact: 'GDPR Compliant',
     screenshot: '/screenshots/profiletag.webp',
     featured: true,
@@ -59,7 +58,7 @@ const allProjects = [
   { name: 'Mehta College', type: 'Enterprise', tech: ['WordPress', 'PHP', 'MySQL'], url: 'https://www.mehtacollege.com/', screenshot: '/screenshots/mehta_college.webp' },
   { name: 'Kritasya Jewels', type: 'E-commerce', tech: ['WordPress', 'WooCommerce', 'PHP'], url: 'https://kritasyajewels.com/', screenshot: '/screenshots/kritasyajewels.webp' },
   { name: 'Mehandipur Balaji Seva', type: 'Services', tech: ['WordPress', 'PHP', 'WhatsApp API'], url: 'https://mehandipurbalajiseva.com/', screenshot: '/screenshots/mehandipurbalajiseva.webp' },
-  { name: 'Bright Hygiene Group', type: 'Enterprise', tech: ['WordPress', 'PHP', 'Nginx'], url: 'http://brighthygienegroup.in/', screenshot: '/screenshots/brighthygienegroup.webp' },
+  { name: 'Bright Hygiene Group', type: 'Enterprise', tech: ['WordPress', 'PHP', 'Nginx'], url: 'https://brighthygienegroup.in/', screenshot: '/screenshots/brighthygienegroup.webp' },
   { name: 'Aussie Translations', type: 'Services', tech: ['WordPress', 'PHP', 'Nginx'], url: 'https://aussietranslations.com.au/', screenshot: '/screenshots/aussietranslations.webp' },
   { name: 'Flow Rental', type: 'Services', tech: ['WordPress', 'PHP', 'Custom JS'], url: 'https://www.flowrental.dk/', screenshot: '/screenshots/flowrental.webp' },
   { name: 'Zircodata', type: 'Enterprise', tech: ['WordPress', 'WooCommerce', 'SQL Server'], url: 'https://www.zircodata.com/', screenshot: '/screenshots/zircodata.webp' },
@@ -74,7 +73,7 @@ const allProjects = [
   { name: 'Jacksons Retreat NZ', type: 'Services', tech: ['WordPress', 'WooCommerce', 'Booking APIs'], url: 'https://www.jacksonsretreat.co.nz/', screenshot: '/screenshots/jacksonsretreat.webp' },
   { name: 'XFC Gym 247', type: 'Services', tech: ['WordPress', 'Elementor', 'PHP'], url: 'https://xfcgym247.com.au/', screenshot: '/screenshots/xfcgym247.webp' },
   { name: 'White Knight Cyber', type: 'Enterprise', tech: ['WordPress', 'Nginx', 'Nginx WAF'], url: 'https://whiteknightcyber.com/', screenshot: '/screenshots/whiteknightcyber.webp' },
-  { name: 'ITechPanel', type: 'Services', tech: ['WordPress', 'React', 'Node.js'], url: 'http://itechpanel.com/', screenshot: '/screenshots/itechpanel.webp' },
+  { name: 'ITechPanel', type: 'Services', tech: ['WordPress', 'React', 'Node.js'], url: 'https://itechpanel.com/', screenshot: '/screenshots/itechpanel.webp' },
 ];
 
 const TechIcon = ({ name, className }) => {
