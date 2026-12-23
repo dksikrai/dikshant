@@ -1,6 +1,5 @@
 import '@/index.css';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import { geistSans, geistMono } from '@/lib/fonts.js';
 import Providers from '@/components/Providers.jsx';
 import { buildMetadata } from '@/lib/metadata.js';
 import { SITE } from '@/config/seo.js';
@@ -39,7 +38,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} style={{ background: '#0b0d14' }}>
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ background: '#0b0d14' }}>
       <body className="antialiased">
         <Providers>{children}</Providers>
       </body>
