@@ -1,7 +1,7 @@
 import { SITE, getPageMeta } from '@/config/seo.js';
 
-/** Absolute canonical URL for a route path ("/" keeps its trailing slash). */
-export const urlFor = (path) => (path === '/' ? `${SITE.url}/` : `${SITE.url}${path}`);
+/** Absolute canonical URL for a route path ("/" has no trailing slash, matching the sitemap). */
+export const urlFor = (path) => (path === '/' ? SITE.url : `${SITE.url}${path}`);
 
 /**
  * Next.js Metadata object for a route. Used by layout/page `metadata` and `generateMetadata`,

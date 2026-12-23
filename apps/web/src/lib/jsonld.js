@@ -19,7 +19,7 @@ const person = () => ({
   familyName: 'Goyal',
   jobTitle: 'Full-Stack Developer & Technical Consultant',
   description: getPageMeta('/').description,
-  url: `${U}/`,
+  url: U,
   image: SITE.image,
   email: siteConfig.email,
   telephone: siteConfig.phone,
@@ -75,7 +75,7 @@ const professionalService = () => ({
 const website = () => ({
   '@type': 'WebSite',
   '@id': `${U}/#website`,
-  url: `${U}/`,
+  url: U,
   name: SITE.name,
   alternateName: 'Dikshant Goyal',
   description: getPageMeta('/').description,
@@ -99,7 +99,7 @@ const webpage = (path, type, extra = {}) => {
   };
 };
 
-const home = { name: 'Home', url: `${U}/` };
+const home = { name: 'Home', url: U };
 
 /** Returns the @graph for a route path, or null when the route has no structured data. */
 export const jsonLdFor = (path) => {
