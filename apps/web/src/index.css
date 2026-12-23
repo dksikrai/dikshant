@@ -290,3 +290,88 @@ html { -webkit-tap-highlight-color: transparent; }
   border-color: hsl(var(--primary));
   box-shadow: 0 0 0 3px hsl(var(--primary) / 0.28);
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Developer terminal theme: near-black ink, phosphor-green accent,
+   flat hairline panels, grid background, monospace headings and prompts.
+   Unlayered so it overrides the tokens and utilities above.
+   ═══════════════════════════════════════════════════════════════════ */
+:root, .dark {
+  --background: 140 14% 4%;
+  --foreground: 120 12% 88%;
+  --card: 140 12% 6.5%;
+  --card-foreground: 120 12% 88%;
+  --popover: 140 12% 6.5%;
+  --popover-foreground: 120 12% 88%;
+  --primary: 142 70% 56%;
+  --primary-foreground: 140 14% 4%;
+  --secondary: 140 10% 10%;
+  --secondary-foreground: 120 12% 88%;
+  --accent: 140 10% 10%;
+  --accent-foreground: 120 12% 88%;
+  --muted: 140 10% 10%;
+  --muted-foreground: 130 8% 60%;
+  --border: 140 10% 15%;
+  --input: 140 10% 15%;
+  --ring: 142 70% 56%;
+  --radius: 0.25rem;
+
+  --glass-fill: 140 12% 6% / 0.96;
+  --glass-fill-strong: 140 12% 5% / 1;
+  --glass-edge: 140 10% 17% / 1;
+  --glass-shine: 0 0% 100% / 0;
+  --glass-shadow: none;
+}
+
+body {
+  background-color: hsl(var(--background));
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+::selection { background-color: hsl(var(--primary) / 0.3); }
+
+/* Headings: monospace, like a terminal prompt */
+h1, h2, h3 {
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+}
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.01em; }
+
+/* Section labels read as shell prompts */
+.section-label {
+  color: hsl(var(--primary));
+  text-transform: none;
+}
+.section-label::before { content: '> '; }
+
+/* Flat panels: no blur, no lift, hairline border */
+.glass,
+.glass-surface,
+.glass-strong,
+.glass-pill,
+.glass-sheet,
+.glass-card,
+.terminal {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.glass-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--glass-edge));
+}
+.glass-card:hover { border-color: hsl(var(--primary) / 0.45); }
+
+/* Square off the soft corners */
+.rounded-3xl, .rounded-2xl { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.25rem; }
+
+/* Links and focus use the accent */
+a { color: inherit; }
+:focus-visible { outline-color: hsl(var(--primary)); }
