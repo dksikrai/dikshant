@@ -2,12 +2,13 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import importPlugin from 'eslint-plugin-import';
 import globals from 'globals';
+import nextPlugin from '@next/eslint-plugin-next';
 
 export default [
 	{ ignores: ['node_modules/**', 'dist/**', 'build/**', 'next.config.mjs', '.next/**'] },
 	{
 		files: ['**/*.js', '**/*.jsx'],
-		plugins: { react, 'react-hooks': reactHooks, import: importPlugin },
+		plugins: { react, 'react-hooks': reactHooks, import: importPlugin, '@next/next': nextPlugin },
 		languageOptions: {
 			ecmaVersion: 'latest',
 			sourceType: 'module',
@@ -26,6 +27,8 @@ export default [
 			...react.configs.recommended.rules,
 			...reactHooks.configs.recommended.rules,
 			...importPlugin.flatConfigs.recommended.rules,
+			...nextPlugin.configs.recommended.rules,
+			...nextPlugin.configs['core-web-vitals'].rules,
 
 			// Non-critical rules - disabled since code works fine without them
 			'react/prop-types': 'off',
